@@ -4,6 +4,8 @@ import './index.css';
 import App from './App';
 import BlogPage from './Path/BlogPage';
 import reportWebVitals from './reportWebVitals';
+import PostPage from './Path/Postpage';
+import AIClass from './Path/Aiclass';
 import {
   createBrowserRouter,
   RouterProvider,
@@ -18,6 +20,14 @@ const router = createBrowserRouter([
   {
     path: "blog",
     element: <BlogPage/>,
+  },
+   {
+    path: "blog/:slug",
+    element: <PostPage/>,
+  },
+    {
+    path: "ai-class",
+    element: <AIClass/>,
   },
 
 ]);

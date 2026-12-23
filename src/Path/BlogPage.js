@@ -1,58 +1,38 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import posts from '../Post'
+import Navbar from '../Component/Navbar'
 
+export default function BlogPage() {
+  const [filter, setFilter] = useState('All')
+  const categories = ['All', ...new Set(posts.map((p) => p.category))]
+  const shown = posts.filter((p) => filter === 'All' || p.category === filter)
 
-function BlogPage() {
   return (
-    <>
-   
     
-
-    <h1 className='text-center text-5xl py-8 font-medium font-serif'>Blog</h1>
-
-    <div className=' justify-center items-center sm:py-5'>
-     <div className='blogbox sm:grid sm:grid-cols-3 py-5 px-2 mx-10 sm:space-x-4 '>
-     <div className='blog px-5 py-5 shadow-2xl w-fit h-auto  '> 
-
-      
-      
-        
-         <div className=' absolute  my-24 '>
-            <h1 className='text-3xl lg:text-5xl font-medium text-blue-400 '>Tilicho Lake</h1>
-            <p className='text-yellow-300 lg:text-1xl px-2  ' >Adventure,Beautiful,Fun </p>
-        </div> 
-        <img src="tilicholake.jpg" className='w-96' alt="" />
-
-        
-       </div>
-       <div className='blog px-5 py-5 shadow-2xl w-fit h-auto my-2'> 
-
-      
-      
-        
-         <div className=' absolute my-14'>
-            <h1 className='text-3xl lg:text-4xl text-black font-bold '>WORDCAMP</h1>
-            <p className='text-black lg:text-2xl px-2 font-bold ' >experience</p>
-        </div> 
-        <img src="wordcamp1.jpg" className='w-96' alt="" />
-
-        
-       </div>
-       
-        
-        
-      
-  </div> 
-
-     </div>
-    
-        
-        
-      
-   
-  
-    
-    </>
+    <main className='mx-auto max-w-5xl px-6 pt-32 pb-20'>
+      <Navbar/>
+      <h1 className='text-center text-5xl font-bold'>Blog</h1>
+      <div className='mt-8 flex justify-center gap-3'>
+        {categories.map((c) => (
+          <button key={c} onClick={() => setFilter(c)}
+            className={`rounded-full border border-teal-500 px-4 py-1 ${filter === c ? 'bg-teal-500 text-white' : ''}`}>
+            {c}
+          </button>
+        ))}
+      </div>
+      <div className='mt-10 grid gap-8 md:grid-cols-3'>
+        {shown.map((p) => (
+          <Link key={p.slug} to={`/blog/${p.slug}`} className='overflow-hidden rounded-2xl shadow-xl transition hover:-translate-y-2'>
+            <img src={p.image} alt={p.title} className='h-48 w-full object-cover' />
+            <div className='p-5'>
+              <p className='text-sm text-teal-500'>{p.category} · {p.date}</p>
+              <h2 className='mt-2 text-xl font-semibold'>{p.title}</h2>
+              <p className='mt-2 text-sm'>{p.summary}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </main>
   )
 }
-
-export default BlogPage

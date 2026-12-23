@@ -5,6 +5,7 @@ const links = [
   { label: 'About', href: '/#about' },
   { label: 'Skills', href: '/#skill' },
   { label: 'Blog', to: '/blog' },
+  { label: 'AI Class', to: '/ai-class' },
 ]
 
 function Navbar({ onChangeColor }) {
